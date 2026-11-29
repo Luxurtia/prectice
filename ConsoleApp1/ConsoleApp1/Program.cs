@@ -665,5 +665,140 @@ while (play);
         ㄴ f11 : 코드를 한 줄씩 따라 갈 수 있음        
         ㄴ f10 : 코드를 실행단위(프로시저)단위로 넘어감
     2. 조사식 : 사용되는 변수의 메모리 값을 추적할 수 있다
+        ㄴ 중단점을 사용하여 프로그램이 작동중인 상황에서 상단 디버그 -> 창 -> 조사식
+*/
 
+// 이중 반복문
+/*
+for(int row = 1; row <= 2; row++)
+{
+    for(int col = 1; col <= 3; col++)
+    {
+         Console.Write("*");
+    }
+    Console.WriteLine();
+}
+
+// 1~20단
+for(int row = 1; row <=20; row++)
+{
+    Console.WriteLine($"{row}단");
+
+    for(int col = 1; col <=9; col++)
+    {
+        Console.WriteLine($"{row} x {col} = {row * col}");
+    }
+    Console.WriteLine();
+}
+
+// 직각삼각형
+int n = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+for(int i = 1; i <= n; i++)
+{
+    for(int j = 1; j <= i; j++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+
+// 반대방향 직각삼각형
+int n = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+for(int i = 1; i <= n; i++)
+{
+    for(int j = n; j > i; j--)
+    {
+        Console.Write(" ");
+    }
+    for(int k = 1; k <= i; k++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+
+// 역방향 역직각삼각형
+int n = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+for(int i = n; i >= 1; i--)
+{
+    for(int j = 1; j <= n-i; j++)
+    {
+        Console.Write(" ");
+    }
+    for(int k = 1; k <= i; k++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+
+// 별 피라미드
+int n = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+for(int i = 1; i <= n; i++)
+{
+    for(int k = 1; k <= n-i; k++)
+    {
+        Console.Write(" ");
+    }
+    for(int j = 1; j <= 2*i-1; j++)
+    {
+        Console.Write("*");
+    }
+        Console.WriteLine();
+}
+
+// 역 피라미드
+int n = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+for(int i = 0; i <= n; i++)
+{
+    for(int j = 0; j < i; j++)
+    {
+        Console.Write(" ");
+    }
+
+    for(int k = 2*(n-i)-1; k >=1 ; k--)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+
+// 다이아형
+int n = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+for(int i = 1; i <= n-1; i++)
+{
+    for(int k = 1; k <= n-i; k++)
+    {
+        Console.Write(" ");
+    }
+    for(int j = 1; j <= 2*i-1; j++)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
+for(int l = 0; l <= n; l++)
+{
+    for(int a = 0; a < l; a++)
+    {
+        Console.Write(" ");
+    }
+    for(int s = 2*(n-l)-1; s>=1; s--)
+    {
+        Console.Write("*");
+    }
+    Console.WriteLine();
+}
 */
