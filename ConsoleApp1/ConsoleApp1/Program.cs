@@ -909,7 +909,10 @@ for (int r = 0; r < map.GetLength(0); r++)       // 행
     }
     Console.WriteLine();
 }
+*/
 
+// 가변 배열
+/*
 // vs int [][] -> 가변 배열
 
 int[,] (직사각형)        int[][] (가변)
@@ -949,6 +952,7 @@ b[0].Length;        // 0번 행의 길이 (행마다 다를 수 있음)
 
     int[,]는 칸 전체가 한 덩어리라 관리가 단순해요.
     int[][]는 행마다 별도 객체라서 객체 수만큼 오버헤드가 붙어요.
+ 
 */
 
 // 이차원배열 예제
@@ -994,35 +998,227 @@ for(int i = 0; i < map.GetLength(0); i++)
 }
 
 // 쌤 버전
-
-
-*/
-int pr = int.Parse(Console.ReadLine());
-int pc = int.Parse(Console.ReadLine());
-int mr = int.Parse(Console.ReadLine());
-int mc = int.Parse(Console.ReadLine());
-
-char[,] map = new char[5, 5];
-
-char temp = '.';
+// 여기에 코드를 작성하세요
+bool isBattle = (pr == mr && pc == mc); // 전투중인지
 
 for (int row = 0; row < map.GetLength(0); row++)
 {
     for (int col = 0; col < map.GetLength(1); col++)
     {
-        if(row == pr && col == pc)
-        {
-            map[row, col] = 'P';
-        }
-        else if(row == mr && col == mc)
-        {
-            map[row, col] = 'M';
-        }
-        else if(pr == mr && pc == mc)
-        {
-            map[row, col] = 'X';
-        }
+        char temp = '.';
 
+        if (isBattle) // 전투중이면 
+        {
+            // 플레이어 위치로 X 표시, 몬스터는 플레이어 위치랑 같으므로 생략
+            if (row == pr && col == pc)
+            {
+                temp = 'X';
+            }
+        }
+        else
+        {
+            if (row == pr && col == pc)
+            {
+                temp = 'P';
+            }
+            else if (row == mr && col == mc)
+            {
+                temp = 'M';
+            }
+        }
         map[row, col] = temp;
     }
 }
+
+for (int row = 0; row < map.GetLength(0); row++)
+{
+    for (int col = 0; col < map.GetLength(1); col++)
+    {
+        Console.Write(map[row, col]);
+    }
+    Console.WriteLine();
+}
+
+*/
+
+// List
+//  ㄴ 크기가 자유롭게 늘어나고 주는 배열 => 가변 배열
+//     추가와 삭제가 자유로운 배열
+//  ㄴ 사용시 using System.Collections.Generic; 필요
+/*
+기본 Capacity(용량)는 4칸이고 용량이 다찼을때 새로운 값이 들어오면 두배씩 용량을 늘림
+
+
+List<int> nums = new List<int>();              // int를 담는 리스트
+List<string> names = new();                    // 짧게 쓰기 (C# 9 이상)
+List<int> a = new List<int>();                 // 빈 리스트
+List<int> b = new List<int> { 10, 20, 30 };    // 값을 넣어서
+List<int> c = new List<int>(b);                // 다른 컬렉션 복사
+List<int> d = new List<int>(100);              // 용량 미리 확보 (성능용)
+
+## 기능
+List<int> list = new List<int> { 10, 20, 30 };
+
+list.Add(40);            // 맨 뒤에 추가 → 10 20 30 40
+list.Insert(1, 15);      // 1번 자리에 삽입 → 10 15 20 30 40
+list.Remove(20);         // 값 20을 찾아 삭제 (첫 번째 하나만)
+list.RemoveAt(0);        // 0번 인덱스 삭제
+list.Clear();            // 전부 삭제
+list.Contains(10)        // true -> 해당 값의 유무
+
+list[0] = 99;            // 인덱스로 읽기/쓰기 (배열처럼)
+int n = list.Count;      // 개수 (배열의 Length에 해당)
+
+// for: 인덱스가 필요할 때 (Length 대신 Count!)
+for (int i = 0; i < list.Count; i++)
+{
+    Console.WriteLine(list[i]);
+}
+
+// 조건으로 다루기
+List<int> nums = new List<int> { 1, 2, 3, 4, 5, 6 };
+
+nums.RemoveAll(x => x % 2 == 0);              // 짝수 삭제 → 1 3 5
+int firstBig = nums.Find(x => x > 2);         // 3
+List<int> big = nums.FindAll(x => x > 1);     // 3 5
+bool any = nums.Exists(x => x == 5);          // true
+
+
+List<int> ints = new List<int>() {1, 2, 3, 4, 5, 6, 7, 8, 9};
+
+for(int i = 0; i < ints.Count; i++)
+{
+    if (i == 5) ints.Remove(3);
+    Console.WriteLine($"{i}번째 : {ints[i]}");    
+
+    ### for문 돌고 있을때 List 건들면 인덱스가 밀리거나 땡겨지면서 의도치 않은 값들이 출력되거나 생략됨
+}
+
+필드에서 전체 공격을 했을때 몬스터 처리를 반복문 중에 처리를 했을경우 데미지가 들어가지 않거나 한번더 들어갈 수 있음
+ㄴ 이경우 List 순회를 역방향으로 돌리면 해결됨
+*/
+
+// List 예제
+/*
+가방 리스트 bag에서 상점에 판 아이템 sold를 하나만 빼고 남은 아이템을 출력하세요.
+
+sold가 가방에 있으면 {아이템} 판매를 출력하고 하나만 뺍니다. 없으면 {아이템} 없음을 출력합니다.
+이어서 남은 아이템을 넣은 순서대로 한 줄에 하나씩 출력합니다. 가방이 비었으면 빈 가방을 출력합니다.
+입력 첫 줄은 아이템 수 n, 다음 n줄은 아이템 이름, 마지막 줄은 판 아이템입니다. 시작 코드가 bag, sold에 담습니다.
+
+int n = int.Parse(Console.ReadLine());
+List<string> bag = new List<string>();
+for (int i = 0; i < n; i++)
+{
+    bag.Add(Console.ReadLine());
+}
+string sold = Console.ReadLine();
+
+// 여기에 코드를 작성하세요
+if (bag.Remove(sold))
+{
+    Console.WriteLine($"{sold} 판매");
+}
+else
+{
+    Console.WriteLine($"{sold} 없음");
+}
+
+if(bag.Count <= 0)
+{
+    Console.WriteLine("빈 가방");
+}
+else
+{
+    for(int k = 0; k < bag.Count; k++)
+    {
+        Console.WriteLine(bag[k]);
+    }
+}
+*/
+
+// foreach
+//  ㄴ 배열 List등의 요소를 처음부터 끝까지 하나씩 꺼내서 처리하는 반복문
+//     인덱스를 직접적으로 관리하지 않아도 돼서 for보다 간단하고 실수가 적음
+//     순회중 값수정 불가
+/*
+
+## 쓰는 법
+
+foreach (타입 변수 in 컬렉션)
+{
+    // 변수에 요소가 하나씩 들어옴
+}
+------------------------------------
+int[] scores = { 85, 90, 72 };
+
+foreach (int s in scores)
+{
+    Console.WriteLine(s);   // 85, 90, 72
+}
+------------------------------------
+List<string> names = new List<string> { "철수", "영희" };
+
+foreach (string name in names)
+{
+    Console.WriteLine($"{name}님");
+}
+------------------------------------
+## for: 인덱스를 직접 관리
+for (int i = 0; i < scores.Length; i++)
+{
+    Console.WriteLine(scores[i]);
+}
+
+## foreach: 값만 바로 꺼냄
+foreach (int s in scores)
+{
+    Console.WriteLine(s);
+}
+
+	                for	                 foreach
+인덱스	            있음 (i)	         없음
+범위실수 (<= 등)	생길 수 있음	     없음
+요소 수정	        가능 (arr[i] = ...)	 불가
+순회 중 추가/삭제	가능하지만 위험	     예외 발생
+역순, 건너뛰기	    가능	             불가
+
+*/
+
+// 문자열 보간 (String Interpolation)
+// ㄴ 문자열 내에 변수나 식의 값을 직접 끼워 넣는 문법
+// ㄴ $""<= 이거
+/*
+2. 서식 지정: {값:서식}
+서식	    예	                        결과
+F2	        {3.14159:F2}	            3.14 (소수점 2자리)
+N0	        {1234567:N0}	            1,234,567 (천 단위 쉼표)
+D3	        {7:D3}	                    007 (최소 3자리, 0 채움)
+P0	        {0.85:P0}                   85% (퍼센트)
+X	        {255:X}	                    FF (16진수)
+yyyy-MM-dd {DateTime.Now:yyyy-MM-dd}	2026-11-25
+
+## string.Substring(몇번째부터, 몇개를) => 출력
+string str = "Hello World";
+string value1 = str.Substring(5);    // " World"
+Console.WriteLine(value1);
+string value2 = str.Substring(6, 2); // "or"
+Console.WriteLine(value2);
+
+## string.Split()
+    문자열을 구분자 기준으로 잘라서 string[] 배열로 돌려주는 메소드
+
+string line = "사과,바나나,포도";
+string[] parts = line.Split(',');
+
+Console.WriteLine(parts.Length);   // 3
+Console.WriteLine(parts[0]);       // 사과
+Console.WriteLine(parts[2]);       // 포도
+
+"a,b,c".Split(',');                // 문자 하나
+"a,b;c".Split(',', ';');           // 여러 문자 중 아무거나
+"a--b--c".Split("--");             // 문자열 구분자 (.NET Core 2.0 이상)
+"a b c".Split(' ');                // 공백
+"a b c".Split();                   // 인자 없으면 공백류(스페이스, 탭, 줄바꿈)로 분리
+*/
+
