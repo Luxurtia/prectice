@@ -1222,3 +1222,4 @@ Console.WriteLine(parts[2]);       // 포도
 "a b c".Split();                   // 인자 없으면 공백류(스페이스, 탭, 줄바꿈)로 분리
 */
 
+ㄹㅇㄴ
