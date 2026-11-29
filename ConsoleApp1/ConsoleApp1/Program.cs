@@ -909,4 +909,120 @@ for (int r = 0; r < map.GetLength(0); r++)       // 행
     }
     Console.WriteLine();
 }
+
+// vs int [][] -> 가변 배열
+
+int[,] (직사각형)        int[][] (가변)
+[1][2][3]                [1]
+[4][5][6]                [1][2]
+[7][8][9]                [1][2][3]
+
+
+// 생성시
+// 가변 배열: 바깥 배열을 만들고, 행을 하나씩 따로 만들어야 함
+
+int[][] b = new int[3][];
+for (int i = 0; i < b.Length; i++)
+{
+    b[i] = new int[4];      // 이 줄을 빼먹으면 b[i]가 null
+}
+
+
+// 값 입력
+int[][] b =
+{
+    new int[] { 1 },
+    new int[] { 2, 3 },
+    new int[] { 4, 5, 6 }
+};
+
+// 출력시
+b[1][2] = 5;     // 가변: 대괄호 두 번
+
+b.Length;           // 3  (행 수만)
+b[0].Length;        // 0번 행의 길이 (행마다 다를 수 있음)
+
+// 특징
+    1. 가변 배열이 접근 속도가 이차원 배열보다 빠름
+    2. 메모리 효율 역시 일반적으로는 가변배열이 좋음
+        ㄴ 단 일반적으로는 체감 힘듬
+
+    int[,]는 칸 전체가 한 덩어리라 관리가 단순해요.
+    int[][]는 행마다 별도 객체라서 객체 수만큼 오버헤드가 붙어요.
 */
+
+// 이차원배열 예제
+/*
+5×5 던전 맵 map을 채우세요. 플레이어 위치 (pr, pc)와 몬스터 위치 (mr, mc)가 주어집니다(행, 열 순서, 0부터).
+
+빈칸은 플레이어는 P, 몬스터는 M
+둘이 같은 칸이면 전투 중이라 X
+입력은 네 줄로 플레이어 행, 플레이어 열, 몬스터 행, 몬스터 열 순서입니다. 
+네 값을 pr, pc, mr, mc에 담는 코드는 시작 코드에 있습니다. 다 채운 맵은 한 행을 한 줄로, 5줄 출력합니다.
+
+int pr = int.Parse(Console.ReadLine());
+int pc = int.Parse(Console.ReadLine());
+int mr = int.Parse(Console.ReadLine());
+int mc = int.Parse(Console.ReadLine());
+
+char[,] map = new char[5, 5];
+
+// 여기에 코드를 작성하세요
+for(int a = 0; a < map.GetLength(0); a++)
+{
+    for(int b = 0; b < map.GetLength(1); b++)
+    {
+        map[a, b] = '.';
+    }
+}
+
+map[pr, pc]='P';
+map[mr, mc]='M';
+
+if(pr == mr && pc == mc)
+{
+    map[pr, pc]='X';
+    map[mr, mc]='X';
+}
+for(int i = 0; i < map.GetLength(0); i++)
+{
+    for(int j = 0; j < map.GetLength(1); j++)
+    {
+        Console.Write(map[i,j]);
+    }
+    Console.WriteLine();
+}
+
+// 쌤 버전
+
+
+*/
+int pr = int.Parse(Console.ReadLine());
+int pc = int.Parse(Console.ReadLine());
+int mr = int.Parse(Console.ReadLine());
+int mc = int.Parse(Console.ReadLine());
+
+char[,] map = new char[5, 5];
+
+char temp = '.';
+
+for (int row = 0; row < map.GetLength(0); row++)
+{
+    for (int col = 0; col < map.GetLength(1); col++)
+    {
+        if(row == pr && col == pc)
+        {
+            map[row, col] = 'P';
+        }
+        else if(row == mr && col == mc)
+        {
+            map[row, col] = 'M';
+        }
+        else if(pr == mr && pc == mc)
+        {
+            map[row, col] = 'X';
+        }
+
+        map[row, col] = temp;
+    }
+}
