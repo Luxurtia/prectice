@@ -802,3 +802,111 @@ for(int l = 0; l <= n; l++)
     Console.WriteLine();
 }
 */
+
+
+// ### 자료구조 
+
+// 배열(Array)
+//  ㄴ 같은 타입의 값 여러개를 하나의 이름으로 묶어서 번호(index)로 접근하는 자료 구조
+/*
+    bool[] bools = new bool[5]
+    char[] chars = new char[5]
+    float[] floats = new float[5]
+    double[] doubles = new double[5]
+    string[] strings = new string[5]
+
+    특징
+    1. 하나의 배열에는 같은 타입만 들어가는 것이 가능
+    2. 만들때 정한 크기 변경불가
+    3. 인덱스는 0부터
+    4. 값이 붙어서 저장됨
+    5. 기본값은 0 or false or null 로 채워짐
+    6. 보통 반복문과 같이 사용됨
+
+// 1. 크기만 정해서 만들기 (전부 0)
+int[] a = new int[5];
+
+// 2. 값을 바로 넣어서 만들기
+int[] b = new int[] { 85, 90, 72 };
+int[] c = { 85, 90, 72 };            // 가장 짧은 형태
+
+// 접근 / 수정
+Console.WriteLine(c[0]);   // 85
+c[1] = 95;                 // 두 번째 값 수정
+
+// 길이
+Console.WriteLine(c.Length);   // 3
+
+int[] scores = new int[5];
+
+scores[0] = 852;
+scores[1] = 78946;
+Console.WriteLine(scores[0]);
+Console.WriteLine(scores.Length);
+
+for(int i = 0; i < scores.Length; i++)
+{
+    Console.Write(scores[i] + " ");
+}
+*/
+
+// 배열 예제
+/*
+int n = int.Parse(Console.ReadLine());
+int[] scores = new int[n];
+for (int i = 0; i < n; i++)
+{
+    scores[i] = int.Parse(Console.ReadLine());
+}
+
+// 여기에 코드를 작성하세요
+float sum=0;
+for(int j = 0; j < n; j++)
+{
+    sum += scores[j];
+}
+
+float averge = sum / n;
+
+Console.WriteLine($"합계: {sum}");
+Console.WriteLine($"평균: {averge}"); 
+*/
+
+// 이차원 배열
+//  ㄴ 행과 열로 이루어지 표형태의 배열
+/*
+int[,] map = new int[2, 3];
+    
+          열0  열1  열2
+행 0  [   0    0    0  ]
+행 1  [   0    0    0  ]
+
+int[,] map = new int[3, 4]
+{
+    { 1, 2, 3 },
+    { 4, 5, 6 }
+};
+          열0  열1  열2
+행 0  [   1    2    3  ]
+행 1  [   4    5    6  ]
+
+
+# .length
+
+int[,] c = new int[2, 3];
+
+c.Length;          // 6  (2 × 3, 전체 칸 수)
+c.GetLength(0);    // 2  (행 수)
+c.GetLength(1);    // 3  (열 수)
+c.Rank;            // 2  (차원 수)
+
+// 이차원 배열의 모든 값 출력
+for (int r = 0; r < map.GetLength(0); r++)       // 행
+{
+    for (int c = 0; c < map.GetLength(1); c++)   // 열
+    {
+        Console.Write(map[r, c] == 1 ? "#" : ".");
+    }
+    Console.WriteLine();
+}
+*/
