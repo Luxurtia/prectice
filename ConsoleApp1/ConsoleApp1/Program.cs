@@ -1514,11 +1514,79 @@ set.Remove("배");                   // true (삭제 성공)
 set.Count;                          // 개수
 set.Clear();                        // 전부 삭제
 
-HashSet<int> set = new HashSet<int>();
-
-set.Add(1);
-set.Add(2);
-set.Add(2);   // 이미 있으니 무시됨
+set.Add("1");
+set.Add("2");
+set.Add("2");   // 이미 있으니 무시됨
 
 Console.WriteLine(set.Count);   // 2
+
+// 순회
+foreach(string s in eat)
+{
+    Console.WriteLine(s);   // 순서는 보장되지 않음
+}
+
+// 집합 연산
+var a = new HashSet<int> { 1, 2, 3, 4 };
+var b = new HashSet<int> { 3, 4, 5, 6 };
+
+a.UnionWith(b);       // 합집합 → 1 2 3 4 5 6 (a 자체가 바뀜)
+a.IntersectWith(b);   // 교집합 → 공통 원소만 남음
+a.ExceptWith(b);      // 차집합 → a에서 b의 원소 제거
+a.SymmetricExceptWith(b);   // 둘 중 한쪽에만 있는 원소만
+
+a.IsSubsetOf(b);      // a가 b의 부분집합인가
+a.Overlaps(b);        // 겹치는 원소가 하나라도 있나
+a.SetEquals(b);       // 두 집합이 같은가
+
+// 사용시 copy해서 쓰는게 좋음
+var copy = new HashSet<int>(a);
+copy.IntersectWith(b);
+
+// vs
+	        List<T>	        HashSet<T>	    Dictionary<K,V>
+중복	    허용	        불가	        키 중복 불가
+순서/인덱스	있음	        없음	        없음
+검색 속도	느림 (O(n))	    빠름 (O(1))   	빠름 (O(1))
+저장	    값	            값	            키 + 값
+용도	    순서 있는 목록	중복 제거,      존재 확인	키로 값 찾기
+
+
+HashSet<string> visited = new HashSet<string>();
+
+visited.Add("a.com");
+visited.Add("b.com");
+
+if(visited.Add("a.com"))
+{
+    Console.WriteLine("이미 방분한 URL입니다.");
+}
+
+visited.Remove("b.com");
+
+Console.WriteLine(visited.Count);
+Console.WriteLine(visited.Contains("c.com"));
+*/
+
+// hashset 예제
+/*
+    플레이어가 지나간곳이 movelog에 남고 첫방문일시 문구를 출력 마지막에 총 방문한곳의 수를 출력
+
+int n = int.Parse(Console.ReadLine());
+string[] moveLog = new string[n];
+for (int i = 0; i < n; i++)
+    moveLog[i] = Console.ReadLine();
+
+// 여기에 코드를 작성하세요
+var vil = new HashSet<string>();
+
+for(int k = 0; k < n; k++)
+{
+    if(vil.Add(moveLog[k]))
+    {
+        vil.Add(moveLog[k]);
+        Console.WriteLine($"{moveLog[k]} 첫 방문");
+    }
+}
+Console.WriteLine($"방문한 지역 : {vil.Count}곳");
 */
