@@ -1590,3 +1590,181 @@ for(int k = 0; k < n; k++)
 }
 Console.WriteLine($"방문한 지역 : {vil.Count}곳");
 */
+
+// stack(스택)
+//  ㄴ나중에 넣은 것이 가장 먼저 나오는 자료구조
+//      = LIFO(Last In, First Out, 후입선출)
+/*
+연산	의미	                    C# 메서드
+push	맨 위에 넣기	            Push(값)
+pop	    맨 위를 꺼내고 제거	        Pop()
+peek	맨 위를 보기만 (제거 안 함)	Peek()
+개수	들어 있는 개수	            Count
+비었는지		                    Count == 0
+
+Stack<int> ints =new Stack<int> ();
+ints.Push (1);
+ints.Push (2);
+ints.Push (3);
+
+Console.WriteLine(ints.Pop());
+Console.WriteLine(ints.Pop());
+
+Console.WriteLine(ints.Peek());
+Console.WriteLine(ints.Count);
+
+^z가 대표적인 stack의 예시임
+*/
+
+// stack예제
+/*
+    게임에서 화면을 차례로 연뒤 뒤로가기를 몇번 눌렀을때 보이는 
+    화면 출력
+
+int n = int.Parse(Console.ReadLine());
+string[] screens = new string[n];
+for (int i = 0; i < n; i++)
+    screens[i] = Console.ReadLine();
+int backCount = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+Stack<string> view = new();
+
+for(int k = 0; k < n; k++)
+{
+    view.Push(screens[k]);
+}
+
+for(int l = 0; l < backCount; l++)
+{
+    view.Pop();
+}
+
+if(view.Count == 0)
+{
+    Console.WriteLine("열린 화면이 없다");
+}
+else
+{
+    Console.WriteLine($"현재 화면 : {view.Peek()}");
+}
+*/
+
+// Queue(큐)
+//  ㄴ 먼저 넣은 값이 먼저 나오는 자료구조
+//      =FIFO(First In First Out) 선입 선출
+/*
+연산	    의미	              C# 메서드
+enqueue	    맨 뒤에 넣기	      Enqueue(값)
+dequeue	    맨 앞을 꺼내고 제거	  Dequeue()
+peek	    맨 앞을 보기만(제거x) Peek()
+개수		                      Count
+포함 확인		                  Contains(값)
+전부 삭제		                  Clear() 
+
+Queue<string> q = new Queue<string>();
+
+q.Enqueue("철수");
+q.Enqueue("영희");
+q.Enqueue("민수");
+
+Console.WriteLine(q.Peek());       // 철수 (보기만, 그대로 유지)
+Console.WriteLine(q.Dequeue());    // 철수 (꺼냄)
+Console.WriteLine(q.Dequeue());    // 영희
+Console.WriteLine(q.Count);        // 1
+*/
+
+// Queue 예제
+/*
+    몬스터가 등장할때 배열에서 정해진 수만큼 등장시키고 그 다음
+    차례 출력
+
+int n = int.Parse(Console.ReadLine());
+string[] monsters = new string[n];
+for (int i = 0; i < n; i++)
+    monsters[i] = Console.ReadLine();
+int spawnCount = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+Queue<string> monster = new Queue<string> ();
+for(int k = 0; k < n; k++)
+{
+    monster.Enqueue(monsters[k]);
+}
+
+for(int l = 0; l < spawnCount; l++)
+{
+    Console.WriteLine($"{monster.Dequeue()} 등장");
+}
+
+int countQu = monster.Count;
+if(countQu <= 0)
+{
+    Console.WriteLine("대기 중인 몬스터가 없다");
+}
+else
+{
+    Console.WriteLine($"다음 몬스터 : {monster.Peek()}");
+}
+*/
+
+// LinkedList - 연결 리스트
+//  ㄴ 데이터를 노드로 만들어 각 노드가 앞 뒤 노들르 가리키며 연결된 컬렉션
+//     각 노드는 값, 이전 노드, 다음 노드를 가지고 있음
+/*
+LinkedList<int> list = new LinkedList<int>();
+
+list.AddLast(20);      // 맨 뒤에 추가 → 20
+list.AddFirst(10);     // 맨 앞에 추가 → 10 20
+list.AddLast(30);      // → 10 20 30
+
+Console.WriteLine(list.First.Value);   // 10
+Console.WriteLine(list.Last.Value);    // 30
+Console.WriteLine(list.Count);         // 3 
+
+LinkedListNode<int> node = list.Find(20);   // 값으로 노드 찾기 (없으면 null)
+
+list.AddAfter(node, 25);      // 20 뒤에 → 10 20 25 30
+list.AddBefore(node, 15);     // 20 앞에 → 10 15 20 25 30
+
+list.Remove(20);              // 값으로 삭제 (첫 번째 하나만)
+list.Remove(node);            // 노드로 삭제 (O(1))
+list.RemoveFirst();           // 맨 앞 삭제
+list.RemoveLast();            // 맨 뒤 삭제
+list.Clear();
+
+// 순회
+foreach (int v in list)
+{
+    Console.WriteLine(v);
+}
+
+// 노드를 따라가며 순회 (앞 → 뒤)
+for (var n = list.First; n != null; n = n.Next)
+{
+    Console.WriteLine(n.Value);
+}
+
+// 뒤 → 앞
+for (var n = list.Last; n != null; n = n.Previous)
+{
+    Console.WriteLine(n.Value);
+}
+
+// vs List
+                   List<T>	                    LinkedList<T>
+내부 구조	       동적 배열	                이중 연결 노드
+메모리	           연속	                        노드마다 따로 (흩어짐)
+인덱스 접근 [i]	   가능, O(1)	                불가 (O(n))
+맨 뒤 추가	       O(1) (가끔 확장 시 O(n))	    O(1)
+맨 앞 추가/삭제	   O(n) (전부 밀어야 함)	    O(1)
+중간 삽입/삭제	   O(n)	                        노드를 알면 O(1), 찾는 데 O(n)
+값 검색	           O(n)	                        O(n)
+메모리 사용	       적음	                        많음 (노드 객체 + 앞뒤 참조)
+캐시 효율	       좋음	                        나쁨
+가비지(GC)         부담	적음	                노드마다 객체라 많음
+정렬	           Sort() 있음	                없음 (LINQ로 새로 만들기)
+개수	           Count	                    Count
+
+// 잘쓰지 않음 효율적인 측면에서 일반적으로 List가 더 좋긴함
+*/
