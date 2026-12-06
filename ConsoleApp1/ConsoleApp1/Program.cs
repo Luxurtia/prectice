@@ -1793,7 +1793,6 @@ SayHello();   // 몇 번이든 재사용
 매개변수	(int a, int b)	받을 입력값 (없으면 ())
 본문	{ ... }	실행할 코드
 return	return a + b;	결과를 돌려주고 메서드 종료
-*/
 
 int Add(int a, int b)
 {
@@ -1801,3 +1800,212 @@ int Add(int a, int b)
 }
 
 Console.WriteLine(Add(10, 5));
+
+## ref and out
+둘 다 값 자체가 아니라 변수(의 주소)를 메서드에 넘기는 키워드
+
+static void AddOne(int x)
+{
+    x += 1;              // 복사본만 바뀜
+}
+
+int a = 5;
+AddOne(a);
+Console.WriteLine(a);    // 5 (그대로)
+
+---------------------------------------------------
+static void AddOne(ref int x)
+{
+    x += 1;              // 원본이 바뀜
+}
+
+int a = 5;
+AddOne(ref a);           // 호출할 때도 ref를 써야 함
+Console.WriteLine(a);    // 6
+
+--------------------------------------------------------------------
+static void Divide(int a, int b, out int quotient, out int remainder)
+{
+    quotient = a / b;      // 메서드 끝나기 전에 반드시 값을 대입해야 함
+    remainder = a % b;
+}
+
+Divide(17, 5, out int q, out int r);   // 호출할 때 변수 선언도 가능
+Console.WriteLine($"{q} {r}");          // 3 2
+
+
+// out
+메서드가 결과를 밖으로 내보내는 통로 return은 하나의 값을 반환하지만
+out 여러개 가능 bool과 값을 같이 돌려주는 패턴도 가능
+
+static void GetInfo(out string name, out int age)
+{
+    name = "철수";     // 반드시 대입
+    age = 20;
+}
+
+GetInfo(out string n, out int a);   // 호출할 때도 out을 붙임
+Console.WriteLine($"{n}, {a}");     // 철수, 20
+
+
+static bool TryDivide(int a, int b, out int result)
+{
+    if (b == 0)
+    {
+        result = 0;        // 실패해도 대입해야 함! 빼먹으면 에러
+        return false;
+    }
+    result = a / b;
+    return true;
+}
+
+- 주로 이렇게 Try 사용
+if (int.TryParse(input, out int n))
+    Console.WriteLine(n);          // 성공 → n 사용
+else
+    Console.WriteLine("숫자 아님"); // 실패 → n은 0
+
+dict.TryGetValue(key, out var v);
+queue.TryDequeue(out var item);
+stack.TryPop(out var top);
+
+## vs ref
+                ref	            out
+호출 전 초기화	필요	        불필요
+메서드 안 대입	선택	        필수
+메서드 안 읽기	처음부터 가능	대입 후에만
+용도	        기존 값 수정	결과 내보내기
+
+## return
+    매서드를 끝내고 값을 호출한 곳에 돌려주는 키워드
+    가지고 온 타입에 맞춰 돌려줘야되며 void는 그냥 return 만 써도됨
+
+
+// 이런거 하면 안됨
+static void Buy(bool isOpen, int gold, int price)
+{
+    if (isOpen)
+    {
+        if (price > 0)
+        {
+            if (gold >= price)
+            {
+                Console.WriteLine("구매");
+            }
+        }
+    }
+}
+
+
+// 이렇게사용
+static void Buy(bool isOpen, int gold, int price)
+{
+    if (!isOpen) return;
+    if (price <= 0) return;
+    if (gold < price) return;
+
+    Console.WriteLine("구매");
+}
+*/
+
+// 재귀함수(Recursion)
+//  자기 자신을 다시 호출하는 메서드
+/*
+반복문: 같은 코드 블록을 돌면서(loop) 반복해요. 상태는 변수(i, sum 등)에 저장해요.
+재귀: 자기 자신을 호출해서 반복. 상태는 호출할 때마다 인자와 호출 스택에 저장돼요.
+
+반복문:  0 → 1 → 3 → 6 → 10 → 15       (변수 sum이 계속 갱신됨)
+재귀:    5 + (4 + (3 + (2 + (1 + 0))))   (호출이 쌓였다가 돌아오며 계산됨)
+
+static void Countdown(int n)
+{
+    if (n == 0)                 // 종료 조건
+    {
+        Console.WriteLine("발사!");
+        return;
+    }
+    Console.WriteLine(n);
+    Countdown(n - 1);           // 자기 자신 호출 (더 작은 문제)
+}
+
+Countdown(3);   // 3, 2, 1, 발사! 
+--------------------------------------------------
+static int Factorial(int n)
+{
+    if (n <= 1) return 1;            // 종료 조건 없으면 예외남
+    return n * Factorial(n - 1);     // 재귀 호출
+}
+
+Console.WriteLine(Factorial(5));     // 120
+--------------------------------------------------
+static int Fib(int n) => n <= 1 ? n : Fib(n - 1) + Fib(n - 2);   // 같은 값을 중복 계산 (매우 느림)
+
+static long FibLoop(int n)                                       // 반복문이면 빠름
+{
+    long a = 0, b = 1;
+    for (int i = 0; i < n; i++)
+        (a, b) = (b, a + b);
+    return a;
+}
+재귀는 구조가 단순해도 중복 계산이 생기면 급격히 느려져요.
+그럴 땐 메모이제이션(Dictionary에 저장)이나 반복문으로 바꿔요.
+*/
+
+// 재귀 예제
+/*
+로켓 카운트 다운
+
+int n = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+CountDown(n);
+
+static void CountDown(int n)
+{
+    if(n == 0)
+    {
+        Console.WriteLine("발사!");
+        return;
+    }
+    Console.WriteLine(n);
+    CountDown(n-1);
+}
+
+n+(n-1).... 문제
+
+int q = int.Parse(Console.ReadLine());
+int[] numbers = new int[q];
+for (int i = 0; i < q; i++)
+    numbers[i] = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+for(int k = 0; k < q; k++)
+{
+    Console.WriteLine(sumCount(numbers[k]));
+}
+
+static int sumCount(int x)
+{
+    if(x == 0) return 0;
+    return x + sumCount(x-1);
+}
+
+n! 문제
+
+int q = int.Parse(Console.ReadLine());
+int[] numbers = new int[q];
+for (int i = 0; i < q; i++)
+    numbers[i] = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+int Factorial(int n)
+{
+    if(n == 1) return 1;
+    return n * Factorial(n-1);
+}
+
+for(int k = 0; k < q; k++)
+{
+    Console.WriteLine(Factorial(numbers[k]));
+}
+*/
