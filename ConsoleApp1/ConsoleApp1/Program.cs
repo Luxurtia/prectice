@@ -1768,3 +1768,36 @@ for (var n = list.Last; n != null; n = n.Previous)
 
 // 잘쓰지 않음 효율적인 측면에서 일반적으로 List가 더 좋긴함
 */
+
+
+// 메서드(Method)
+//  ㄴ 이름을 붙여 둔 코드 묶음 만들어두고 필요할때 호출해서 실행
+/*
+static void SayHello()
+{
+    Console.WriteLine("안녕하세요!");
+}
+
+SayHello();   // 호출 → 안녕하세요!
+SayHello();   // 몇 번이든 재사용 
+
+# 특징
+중복 제거: 같은 코드를 여러 번 복사하지 않아도 돼요.
+이름으로 의미 전달: CalculateDamage()처럼 읽기만 해도 무슨 일인지 알 수 있어요.
+수정이 쉬움: 한 곳만 고치면 호출하는 모든 곳에 반영돼요.
+코드 정리: 긴 코드를 기능별로 나눌 수 있어요.
+
+# 구성 요소
+반환 타입	int	결과로 돌려줄 값의 타입 (없으면 void)
+이름	Add	호출할 때 쓰는 이름 (PascalCase 관례)
+매개변수	(int a, int b)	받을 입력값 (없으면 ())
+본문	{ ... }	실행할 코드
+return	return a + b;	결과를 돌려주고 메서드 종료
+*/
+
+int Add(int a, int b)
+{
+    return a + b;
+}
+
+Console.WriteLine(Add(10, 5));
