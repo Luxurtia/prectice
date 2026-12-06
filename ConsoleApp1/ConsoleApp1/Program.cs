@@ -1222,4 +1222,303 @@ Console.WriteLine(parts[2]);       // 포도
 "a b c".Split();                   // 인자 없으면 공백류(스페이스, 탭, 줄바꿈)로 분리
 */
 
-ㄹㅇㄴ
+// hash
+/*
+    임의의 데이터를 정해진 크기의 숫자 또는 문자열로 바꾼 결과값
+
+    입력      해시 함수       출력(해시값)
+    "철수"    f()             8372615
+    "adf..."  f()             1920473
+
+## 성질
+    - 같은 입력은 항상 같은 결과값
+    - 출력 크기는 항상 일정
+    - 해시 -> 원본 데이터는 어렵거나 매우 어려움
+    - 서로 다른 입력이 같은 해시가 나올 수 있음
+
+// Hashing
+    ㄴ키를 헤시 함수에 넣어서 정해진 범위의 숫자로 바꾸는것
+
+인덱스(저장위치) = 해시 값 % 배열 크기
+    ㄴ 배열 크기가 10이고 "철수"의 해시 값이 8372615라면 8372615 % 10 = 5라서 5번 칸에 저장
+
+// 적재율
+    ㄴ 해시 테이블이 얼마나 찼는지 나타내는 비율
+    ㄴ 높을 수록 해시충돌이 많아져서 느려짐
+    ㄴ 낮다면 충돌은 적지만 메모리를 낭비함
+
+10칸에 5개	5 ÷ 10	0.5
+10칸에 9개	9 ÷ 10	0.9
+10칸에 15개 (체이닝 방식)	15 ÷ 10	1.5
+
+## 리해싱(Rehashing)
+    ㄴ 적재율이 정해 둔 한계를 넘으면 칸 수를 늘려(보통 2배) 모든 데이터를 다시 해싱해서 재배치
+
+
+## 체이닝 방식
+    ㄴ 해시충돌이 났을때 같은 칸에 여러 데이터를 연결 리스트처럼 이어서 저장하는 방식
+
+"철수" → 해시 → 3번 칸
+"영희" → 해시 → 1번 칸
+"민수" → 해시 → 3번 칸   ← 철수와 충돌!
+---------------------------------------------
+버킷 0: (비어 있음)
+버킷 1: [영희:85]
+버킷 2: (비어 있음)
+버킷 3: [철수:90] → [민수:72]     ← 같은 칸에 줄줄이 연결
+버킷 4: (비어 있음)
+
+추가
+키를 해싱해서 버킷 번호를 구해요.
+그 버킷의 연결 리스트 끝(또는 앞)에 붙여요.
+
+검색
+키를 해싱해서 버킷 번호를 구해요.
+그 버킷의 연결 리스트를 처음부터 훑으면서 키가 같은 것을 찾아요.
+
+체이닝에서는 적재율이 1을 넘을 수 있음 (10칸에 15개 → 평균 한 칸에 1.5개씩 연결)
+한 칸에 평균 몇 개가 달려 있는지가 곧 적재율
+적재율이 낮으면 대부분 칸이 0~1개라 바로 찾음 → O(1)
+적재율이 높으면 한 칸의 줄이 길어져서 훑는 시간이 늘어남
+최악의 경우 모든 키가 한 칸에 몰리면 연결 리스트 하나를 훑는 것과 같아서 O(n)임
+
+## 개방 주소법
+    ㄴ 충돌이 났을때 배열 안의 다른 빈 칸을 찾아서 저장하는 방법
+    ㄴ 체이닝처럼 칸 밖에 연결 리스트를 달지 않고 오직 배열 하나 안에서 해결하는 것
+
+검색: 해시로 계산한 칸부터 시작해서, 키가 같은 걸 찾을 때까지 같은 규칙으로 따라가요. 빈 칸을 만나면 "없다"고 판단해요.
+    ㄴ 첫 칸 부터가 아닌 해시가 충돌한 칸부터 빈칸을 찾음
+
+ - 삭제가 까다로움
+    그래서 삭제하면 빈 칸이 아니라 "삭제됨" 표시(tombstone, 묘비)를 남겨요. 
+    검색은 이 표시를 만나면 계속 진행하고, 삽입은 이 칸을 재사용해요. 
+    표시가 많이 쌓이면 성능이 떨어져서 가끔 테이블을 다시 정리해야 해요.
+*/
+
+// HashTable
+//  ㄴ key-value를 사용하여 데이터를 빠리게 찾는 자료구조
+//  ㄴ key는 중복, null 불가
+//     넣은 순서대로 나오는 경우가 많지만 보장되지는 않음
+/*
+1. 종류
+Dictionary<K, V>	가장 많이 씀. 키-값 쌍, 제네릭이라 타입 안전
+HashSet<T>	값만 저장, 중복 없는 집합 (앞에서 본 그것)
+Hashtable	옛날 방식(비제네릭), 새 코드에서는 비추천
+
+2. VS .json
+	        해시 테이블 (Dictionary)	   JSON
+정체	    메모리 안의 자료구조	       텍스트 형식 (데이터 교환 규격)
+용도	    프로그램 실행 중 빠르게 검색   파일 저장, 서버와 데이터 주고받기
+찾는 방식	해시 함수로 바로 접근	       글자일 뿐이라 읽어서 변환해야 사용 가능
+키 타입	    int, string, enum 등 다양	   문자열만
+값 타입	    지정한 타입 하나 (int 등)	   숫자, 문자열, 배열, 객체 등 섞어서 가능
+
+JSON 텍스트를 읽어서 Dictionary로 바꾸고, 다시 JSON으로 저장하는 식
+
+3. 문법
+Dictionary<string, int> scores = new Dictionary<string, int>();   // 빈 사전
+Dictionary<string, int> d2 = new();                               // 짧게 (C# 9 이상)
+
+// 초기값과 함께
+var d3 = new Dictionary<string, int>
+{
+    { "철수", 90 },
+    { "영희", 85 }
+};
+
+// 인덱서 방식 초기화 (C# 6 이상)
+var d4 = new Dictionary<string, int>
+{
+    ["철수"] = 90,
+    ["영희"] = 85
+};
+
+scores.Add("민수", 72);     // 추가. 이미 있는 키면 ArgumentException
+scores["민수"] = 80;        // 있으면 수정, 없으면 추가 (예외 없음)
+scores["지수"] = 95;        // 새 키 추가
+
+scores.TryAdd("철수", 100); // 없을 때만 추가, 성공하면 true (이미 있으면 false, 값 안 바뀜)
+
+키가 이미 있다면
+Add	            예외
+dict[키] = 값	덮어씀
+TryAdd	        아무것도 안 하고 false
+
+// 읽기
+int s = scores["철수"];    // 없는 키면 KeyNotFoundException!
+
+// TryGetValue (가장 추천): 확인과 읽기를 한 번에
+if (scores.TryGetValue("영희", out int score))
+{
+    Console.WriteLine(score);
+}
+else
+{
+    Console.WriteLine("없음");
+}
+
+// ContainsKey로 먼저 확인
+if (scores.ContainsKey("영희"))
+{
+    Console.WriteLine(scores["영희"]);
+}
+
+// 없으면 기본값 (.NET Core 2.0 이상)
+int v = scores.GetValueOrDefault("없는키", 0);
+}
+
+// 삭제
+scores.Remove("철수");              // 키로 삭제, 성공하면 true
+scores.Remove("철수", out int old); // 삭제하면서 값도 받기
+scores.Clear();                     // 전부 삭제
+
+// 확인/개수
+scores.Count;                  // 개수 (속성이라 () 없음)
+scores.ContainsKey("철수");    // 키가 있는지
+scores.ContainsValue(90);      // 값이 있는지 (전부 훑어서 느림)
+
+// 순회
+// 키-값 쌍 전체
+foreach (KeyValuePair<string, int> pair in scores)
+{
+    Console.WriteLine($"{pair.Key}: {pair.Value}");
+}
+
+// var + 분해 (C# 7 이상, 깔끔함)
+foreach (var (name, score) in scores)
+{
+    Console.WriteLine($"{name}: {score}");
+}
+
+// 키만 / 값만
+foreach (string key in scores.Keys) { }
+foreach (int val in scores.Values) { }
+
+// 정리
+추가/수정	    dict[키] = 값
+없을 때만 추가	dict.TryAdd(키, 값)
+안전하게 읽기	dict.TryGetValue(키, out var v)
+키 확인	        dict.ContainsKey(키)
+삭제	        dict.Remove(키)
+개수	        dict.Count
+순회	        foreach (var (k, v) in dict)
+기본값으로 읽기	dict.GetValueOrDefault(키, 기본값)
+
+dict[키]로 읽기는 키가 없으면 예외이니, 확실하지 않을 때는 TryGetValue를 사용
+
+
+Dictionary<string, int> prices = new Dictionary<string, int>();
+
+prices.Add("포션", 50);
+prices["검"] = 300;
+
+// 순회
+// for, while 불가
+foreach(var price in prices)
+{
+    Console.WriteLine($"Key : {price.Key}, Value : {price.Value}");
+}
+
+// 요소 삭제
+prices.Remove("포션"); // 그냥 삭제
+
+bool hasKey = prices.ContainsKey("검");  // 키가 있는지 반환
+bool hasValue = prices.ContainsValue(300);  // value가 있는지 반환
+
+Console.WriteLine(hasKey);
+Console.WriteLine(hasValue);
+*/
+
+// 해시 예제
+/*
+
+몬스터 N마리 잡았을때 그 골드의 합
+
+int n = int.Parse(Console.ReadLine());
+string[] kills = new string[n];
+for (int i = 0; i < n; i++)
+    kills[i] = Console.ReadLine();
+
+// 여기에 코드를 작성하세요
+var golds = new Dictionary<string, int>
+{
+    {"슬라임", 10},
+    {"고블린", 30},
+    {"오크", 50}
+};
+
+int sumGold = 0;
+for (int k = 0; k < n; k++)
+{
+    if (golds.TryGetValue(kills[k], out int gold))
+    {
+        sumGold += gold;
+    }
+}
+
+Console.WriteLine($"획득 골드 : {sumGold}");
+
+// 주운 아이템의 합
+
+int n = int.Parse(Console.ReadLine());
+string[] picked = new string[n];
+for (int i = 0; i < n; i++)
+    picked[i] = Console.ReadLine();
+string check = Console.ReadLine();
+
+// 여기에 코드를 작성하세요
+Dictionary<string, int> getItemList = new();
+
+for(int k = 0; k < n; k++)
+{
+    if(!getItemList.ContainsKey(picked[k]))
+    {
+        getItemList.Add(picked[k], 1);
+    }
+    else
+    {
+        getItemList[picked[k]]++;
+    }
+}
+
+if(getItemList.TryGetValue(check, out int count))
+{
+    Console.WriteLine($"{check} : {count}개");
+}
+else
+{
+    Console.WriteLine($"{check} : 없음");
+}
+ */
+
+
+// Hashset<T>
+//  ㄴ중복없이 값만 저장하는 집합(set) 컬렉션
+//    기본 골자는 헤시테이블
+/*
+# 특징
+    중복 불가
+    순서없음 set[0]으로 접근 불가
+    빠른 검색
+    값만 저장(key-value아님)
+
+## 기본 사용법
+var set = new HashSet<string> { "사과", "배", "포도" };
+
+bool added = set.Add("사과");       // false (이미 있어서 추가 안 됨)
+bool added2 = set.Add("딸기");      // true  (새로 추가됨)
+// add는 bool을 반환함
+
+set.Contains("배");                 // true
+set.Remove("배");                   // true (삭제 성공)
+set.Count;                          // 개수
+set.Clear();                        // 전부 삭제
+
+HashSet<int> set = new HashSet<int>();
+
+set.Add(1);
+set.Add(2);
+set.Add(2);   // 이미 있으니 무시됨
+
+Console.WriteLine(set.Count);   // 2
+*/
