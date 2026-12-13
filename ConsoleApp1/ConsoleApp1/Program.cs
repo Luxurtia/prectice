@@ -2009,3 +2009,55 @@ for(int k = 0; k < q; k++)
     Console.WriteLine(Factorial(numbers[k]));
 }
 */
+
+
+// class
+//  ㄴ 데이터(변수)와 기능(메서드)를 하나로 묶은 설계도
+//  ㄴ 이걸 만들어서 객체(인스턴스)를 만들어서 씀
+/*
+
+*/
+Monster slime = new Monster();
+slime.Name = "슬라임";
+slime.Hp = 100;
+slime.Attack = 1;
+
+Monster orc = new Monster();
+orc.Name = "오크";
+orc.Hp = 1000;
+orc.Attack = 10;
+
+Console.WriteLine($"오크 체력 : {orc.Hp}");
+Console.WriteLine($"슬라임 체력 : {slime.Hp}");
+Console.WriteLine("TakeDamegeCount : " + Monster.TakeDamegeCount);
+
+slime.TakeDamage(orc.Attack);
+
+Console.WriteLine($"오크 체력 : {orc.Hp}");
+Console.WriteLine($"슬라임 체력 : {slime.Hp}");
+Console.WriteLine("TakeDamegeCount : " + Monster.TakeDamegeCount);
+
+orc.TakeDamage(slime.Attack);
+
+Console.WriteLine($"오크 체력 : {orc.Hp}");
+Console.WriteLine($"슬라임 체력 : {slime.Hp}");
+Console.WriteLine("TakeDamegeCount : " + Monster.TakeDamegeCount);
+
+class Monster
+{
+    public string Name;
+    public int Hp;
+    public int Attack;
+
+    public static int TakeDamegeCount = 0;
+
+    public void TakeDamage(int damage)
+    {
+        Hp -= damage;
+
+        if (Hp < 0)
+        {
+            Hp = 0;
+        }
+    }
+}
