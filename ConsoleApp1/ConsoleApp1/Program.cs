@@ -2374,8 +2374,141 @@ Console.WriteLine($"점수 : {score}");
 */
 
 // 예외 처리 - try catch
-
 /*
+string saved = "칠";
+
+try
+{
+    int level = ParseLevel(saved);         // 예외가 날 수 있는 코드
+    Console.WriteLine($"레벨 {level}");
+}
+catch (FormatException)                    // 이 종류의 예외가 오면 받음
+{
+    Console.WriteLine("저장 파일이 망가졌습니다");
+}
+Console.WriteLine("계속");
+// 저장 파일이 망가졌습니다
+// 계속
+
+
+static int ParseLevel(string text)
+{
+    int level = int.Parse(text);
+    return level;
+}
  
+*/
+
+// static
+//  ㄴ 객체(인스턴스)가 아니라 클래스 자체에 속하는 멤버를 만드는 키워드예요.
+//     new로 객체를 만들지 않고 클래스 이름으로 바로 쓸 수 있어요.
+//     Console.WriteLine, Math.Max, int.Parse가 전부 static 멤버예요.
+/*
+class Counter
+{
+    public int mine = 0;            // 인스턴스: 객체마다 따로
+    public static int total = 0;    // static: 모든 객체가 하나를 공유
+
+    public void Add()
+    {
+        mine++;
+        total++;
+    }
+}
+
+Counter a = new Counter();
+Counter b = new Counter();
+a.Add(); a.Add(); b.Add();
+
+Console.WriteLine(a.mine);        // 2
+Console.WriteLine(b.mine);        // 1
+Console.WriteLine(Counter.total); // 3 (클래스 이름으로 접근)
  
+*/
+
+// exception 예제
+/*
+class Wallet
+{
+    public int gold;
+
+    public Wallet(int gold)
+    {
+        this.gold = gold;
+    }
+
+    public void Pay(int price)
+    {
+        if(price <= 0)
+        {
+            throw new Exception("가격 오류");
+        }
+
+        if(price > gold)
+        {
+            throw new Exception("골드 부족");
+        }
+
+        gold -= price;
+    }
+}
+ 
+
+int gold = int.Parse(Console.ReadLine());
+int n = int.Parse(Console.ReadLine());
+string[] inputs = new string[n];
+for (int i = 0; i < n; i++)
+    inputs[i] = Console.ReadLine();
+
+// 여기에 코드를 작성하세요
+Wallet wallet = new Wallet(gold);
+
+foreach(string input in inputs)
+{
+    if(!int.TryParse(input, out int price))
+    {
+        Console.WriteLine($"숫자가 아님: {input}");
+        continue;
+    }
+
+    try
+    {
+        wallet.Pay(price);
+        Console.WriteLine($"구매 성공, 남은 골드 {wallet.gold}");
+    }
+    catch(Exception e)
+    {
+        Console.WriteLine($"구매 실패: {e.Message}");
+    }
+}
+Console.WriteLine($"최종 골드 {wallet.gold}");
+*/
+
+
+// boxing VS unboxing
+//  ㄴ 박싱과 언박싱은 값 형식(Value Type)과 참조 형식(Reference Type) 사이에서 데이터를 변환하는 과정
+/*
+박싱(Boxing): 값 형식의 데이터를 object 타입으로 변환하는 것
+
+언박싱(Unboxing): object 타입에 저장된 데이터를 원래 값 형식으로 꺼내는 것 
+ 
+
+구분      박싱              언박싱
+
+의미      값 형식 → 객체   객체 → 값 형식
+
+변환 방향 int → object     object → int
+
+형 변환   암시적 변환 가능  명시적 변환 필요
+
+메모리    일반적으로 객체   저장된 값 추출
+          저장 공간 할당
+
+성능      메모리 할당       변환 비용 발생
+          비용 발생 
+*/
+
+// 유니티 설치!!
+/*
+유니티 쳐서 유니티 다운 유니티 ui까지 뜨면 오른쪽에 에디터 설치 필요한 버전 설치 6.7lts로 하긴함
 */
