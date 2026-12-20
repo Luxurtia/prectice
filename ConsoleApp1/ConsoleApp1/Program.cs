@@ -2016,7 +2016,7 @@ for(int k = 0; k < q; k++)
 //  ㄴ 이걸 만들어서 객체(인스턴스)를 만들어서 씀
 /*
 
-*/
+
 Monster slime = new Monster();
 slime.Name = "슬라임";
 slime.Hp = 100;
@@ -2061,3 +2061,76 @@ class Monster
         }
     }
 }
+*/
+
+
+// 제너릭(Generic)
+//  ㄴ 타입을 미리정하지 않고 사용할때 정하도록 만든 문법
+/*
+1. 개념
+
+타입을 매개변수처럼 나중에 채우도록 만드는 문법이에요. 코드 로직은 하나만 쓰고, 사용할 때 int, string, Player 등 원하는 타입을 끼워 넣어요.
+
+용어	        예	                의미
+제네릭	        Box<T>, Max<T>()	이 문법 전체
+타입 매개변수	T	                정의할 때의 빈칸
+타입 인수	    int	                사용할 때 채운 실제 타입
+닫힌 타입	    Box<int>	        타입 인수가 채워진 완성형
+열린 타입	    Box<T>	            아직 빈칸이 있는 설계도 
+
+
+$$ 예제
+RewardBox.cs
+
+class RewardBox<T>
+{
+    private T reward;
+
+    public RewardBox(T reward)
+    {
+        this.reward = reward;
+    }
+
+    public void open()
+    {
+        Console.WriteLine($"상자를 열었다 : {reward}");
+    }
+}
+
+program.cs
+
+int gold = int.Parse(Console.ReadLine());
+string item = Console.ReadLine();
+
+// 여기에 코드를 작성하세요
+RewardBox<int> goldBox = new RewardBox<int>(gold);
+RewardBox<string> itemBox = new RewardBox<string>(item);
+
+goldBox.open();
+itemBox.open();
+ 
+ 
+*/
+
+
+// 델리게이트(Delegate)
+//  ㄴ 메서드를 변수처럼 담아두고 나중에 호출할 수 있게 하는 타입
+/*
+null 체크 항상해야됨 
+ 
+delegate int Calc(int a, int b);        // 선언: 반환 int, 매개변수 (int, int)인 메서드를 담을 수 있는 타입
+
+static int Add(int a, int b) => a + b;
+static int Mul(int a, int b) => a * b;
+
+Calc c = Add;                           // 메서드를 변수에 담기 (괄호 없이 이름만)
+Console.WriteLine(c(3, 4));             // 7
+
+c = Mul;                                // 다른 메서드로 교체
+Console.WriteLine(c(3, 4));             // 12
+
+Action	반환값 없음 (void)	Action<string> p = s => Console.WriteLine(s);
+Func<..., TResult>	반환값 있음 (마지막 타입이 반환)	Func<int,int,int> add = (a,b) => a+b;
+Predicate<T>	bool 반환 (조건)	list.FindAll(x => x > 3) 에 쓰임
+
+*/
