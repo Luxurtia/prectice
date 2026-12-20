@@ -2134,3 +2134,46 @@ Func<..., TResult>	반환값 있음 (마지막 타입이 반환)	Func<int,int,in
 Predicate<T>	bool 반환 (조건)	list.FindAll(x => x > 3) 에 쓰임
 
 */
+
+
+// null 
+//  ㄴ 아무 객체도 가르키지 않는 상태
+/*
+a?.B	    a 가 null 이면 B 를 꺼내지 않고 결과가 null	player?.Weapon
+
+a ?? b	    a 가 null 이 아니면 a, null 이면 b	name ?? "이름 없음"
+
+a ??= b	    a 가 null 일 때만 b 를 넣음	cache ??= new List<int>()
+*/
+
+// 람다식 =>
+//  ㄴ 이름 없는 매서드를 한줄로 간단히 사용하는 법
+/*
+static int Square(int x)
+{
+    return x * x;
+}
+
+// 람다식 (같은 기능)
+Func<int, int> square = x => x * x;
+
+
+## 예제
+
+int attack = int.Parse(Console.ReadLine());
+int defense = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+DamageDel calc;
+
+calc = (atk, def) => Math.Max(0, atk - def);
+Console.WriteLine($"뺄셈 공식 : {calc(attack, defense)}");
+
+calc = (atk, def) => atk * 100 / (100 + def);
+Console.WriteLine($"비율 공식 : {calc(attack, defense)}");
+
+calc = (atk, def) => 10;
+Console.WriteLine($"고정 피해 : {calc(attack, defense)}");
+
+delegate int DamageDel(int atk, int def);
+*/
