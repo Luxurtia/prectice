@@ -2177,3 +2177,205 @@ Console.WriteLine($"고정 피해 : {calc(attack, defense)}");
 
 delegate int DamageDel(int atk, int def);
 */
+
+
+// event
+//  ㄴ 바깥에서는 += 와 -= 로 등록만 하고 발생은 클래스 안에서만 가능한 델리게이트
+/*
+ 어떤 일이 일어났다"는 사실을 다른 코드에 알려 주는 방식
+    ㄴ 유튜브 구독이에요. 채널이 영상을 올리면, 구독자들이 알림을 받음
+       채널은 구독자가 누구인지 몰라도 됨.
+
+이벤트는 “일이 생기면 불러 달라” 를 등록받는 델리게이트이고, event 키워드를 붙여 만듭니다.
+
+듣는 쪽은 +=, -= 로 메서드를 등록, 해제하고, 알리는 쪽은 일이 생긴 순간 ?.Invoke() 로 등록된 메서드를 순서대로 부릅니다.
+
+알리는 쪽은 누가 듣는지 몰라서, 새 기능을 붙일 때 알리는 쪽 코드를 고치지 않습니다.
+
+event 는 바깥에서 덮어쓰기, 비우기, 직접 일으키기를 막아(CS0070), 알리는 것을 그 일의 주인만 하게 합니다.
+
+Action<int, int> 처럼 꺾쇠에 타입을 적어 무엇이 일어났는지 함께 넘깁니다.
+
+등록한 쪽이 사라질 때 -= 로 해제하지 않으면 사라진 객체의 메서드가 불리고 객체가 치워지지 않습니다.
+
+
+일이 생긴 것을 여러 곳에 알리고, 알리는 쪽이 듣는 쪽을 몰라야 함 (죽음, 레벨업, 체력 변화) => 이벤트 사용
+
+결과를 돌려받아야 함 (계산 결과, 허락 여부)	=> 메서드나 Func 가 맞음
+
+딱 한 곳이 반드시 처리해야 함 => 그냥 메서드 호출이 더 분명함
+
+
+class Player
+{
+    public event Action<int> OnDamaged;      // 이벤트 선언
+
+    private int hp = 100;
+
+    public void TakeDamage(int dmg)
+    {
+        hp -= dmg;
+        OnDamaged?.Invoke(dmg);              // 이벤트 발생 (구독자 전부 호출)
+    }
+}
+
+Player p = new Player();
+
+p.OnDamaged += dmg => Console.WriteLine($"UI: {dmg} 피해!");      // 구독
+p.OnDamaged += dmg => Console.WriteLine("사운드: 아야!");          // 구독
+
+p.TakeDamage(10);
+// UI: 10 피해!
+// 사운드: 아야!
+
+바깥 코드가 할 수 있는 것	            public Action 필드	                public event Action
++=, -= 로 등록,  해제	                됨	                                됨
+= 로 통째로 덮어쓰기	                됨 (남들이 등록한 것이 다 사라짐)	컴파일 에러
+Died(monster), Invoke 로 직접 일으키기	됨 (안 죽었는데 죽었다고 알림)	    컴파일 에러
+= null 로 비우기	                    됨	                                컴파일 에러
+
+
+이벤트 기반 프로그래밍 (Event-Driven Programming)
+    ㄴ 프로그램의 흐름을 코드 순서가 아니라 "사건(이벤트)이 발생하는 순서"가 결정하는 방식
+
+
+
+*/
+
+// event 예제
+/*
+플레이어가 공격을 맞을 때마다 지금 체력을 이벤트로 알리고, 체력바는 알림을 받을 때마다 체력바 : {체력}을 출력합니다. 체력바는 close번째 공격의 알림까지 받은 뒤 닫히므로, 그때 등록을 해제해 그 뒤로는 알림을 받지 않게 하세요.
+
+클래스는 에디터의 파일 추가로 Player.cs처럼 클래스마다 파일을 따로 만들어 작성하세요.
+
+만들 것
+
+Player(체력): 이벤트 HpChanged와 체력 Hp를 가집니다. 알릴 때 지금 체력을 함께 넘깁니다.
+void TakeDamage(int damage): 피해만큼 체력을 줄이고(0 아래로 내려가지 않음), HpChanged를 일으킵니다.
+입력
+첫째 줄에 체력, 둘째 줄에 공격 횟수 n, 이어서 피해량이 한 줄에 하나씩, 마지막 줄에 체력바를 닫는 공격 번호가 주어집니다.
+시작 코드가 차례로 startHp, n, damages, close에 담아 둡니다. 공격 번호는 1부터 셉니다.
+출력
+체력바가 받은 알림마다 체력바 : {체력}을 한 줄씩 출력하고, 마지막 줄에 최종 체력 : {체력}을 출력합니다.
+ 
+class Player
+{
+    public event Action<int> HpChanged;
+
+    public int Hp {get; private set;}
+
+    public Player(int hp)
+    {
+        Hp = hp;
+    }
+
+    public void TakeDamage(int damage)
+    {
+        Hp = Math.Max(0, Hp - damage);
+        HpChanged?.Invoke(Hp);
+    }
+}
+
+
+int startHp = int.Parse(Console.ReadLine());
+int n = int.Parse(Console.ReadLine());
+int[] damages = new int[n];
+for (int i = 0; i < n; i++)
+    damages[i] = int.Parse(Console.ReadLine());
+int close = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+Player player = new Player(startHp);
+
+int received = 0;
+
+void HpBar(int hp)
+{
+    received++;
+    Console.WriteLine($"체력바 : {hp}");
+    if(received == close)
+    {
+        player.HpChanged -= HpBar;
+    }
+}
+
+player.HpChanged += HpBar;
+
+for(int i = 0; i < n; i++)
+{
+    player.TakeDamage(damages[i]);
+}
+
+Console.WriteLine($"최종 체력 : {player.Hp}");
+
+###
+몬스터가 공격을 차례로 받다가 체력이 0이 되는 순간, 이벤트로 한 번만 알리게 하세요. 알림을 받으면 몬스터 처치를 출력하고 점수를 100점 더합니다. 이미 쓰러진 몬스터는 다시 맞아도 알리지 않습니다.
+
+클래스는 에디터의 파일 추가로 Monster.cs처럼 클래스마다 파일을 따로 만들어 작성하세요.
+
+만들 것
+
+Monster(체력): 이벤트 Died와 체력 Hp를 가집니다.
+void TakeDamage(int damage): 피해만큼 체력을 줄이고(0 아래로 내려가지 않음), 이 공격으로 체력이 0이 되면 Died를 일으킵니다.
+실행 코드에서 Died에 할 일 두 개를 등록합니다. 하나는 몬스터 처치를 출력하고, 하나는 점수를 100점 더합니다.
+입력
+첫째 줄에 체력, 둘째 줄에 공격 횟수 n, 이어서 피해량이 한 줄에 하나씩 주어집니다.
+시작 코드가 차례로 startHp, n, damages에 담아 둡니다.
+출력
+알림을 받은 순간 몬스터 처치를 출력합니다.
+공격을 모두 마친 뒤 남은 체력 : {체력}, 점수 : {점수}를 한 줄씩 출력합니다.
+
+
+class Monster
+{
+    public event Action Died;
+
+    public int Hp {get; private set;}
+
+    public Monster(int hp)
+    {
+        Hp = hp;
+    }
+
+    public void TakeDamage(int damage)
+    {
+        if(Hp == 0) return;
+
+        Hp = Math.Max(0, Hp - damage);
+
+        if(Hp == 0)
+        {
+            Died?.Invoke();
+        }
+    }
+}
+
+
+int startHp = int.Parse(Console.ReadLine());
+int n = int.Parse(Console.ReadLine());
+int[] damages = new int[n];
+for (int i = 0; i < n; i++)
+    damages[i] = int.Parse(Console.ReadLine());
+
+// 여기에 코드를 작성하세요
+Monster monster = new Monster(startHp);
+int score = 0;
+
+monster.Died += () => Console.WriteLine("몬스터 처치");
+monster.Died += () => score += 100;
+
+for(int i = 0; i < n; i++)+
+{
+    monster.TakeDamage(damages[i]);
+}
+
+Console.WriteLine($"남은 체력 : {monster.Hp}");
+Console.WriteLine($"점수 : {score}");
+*/
+
+// 예외 처리 - try catch
+
+/*
+ 
+ 
+*/
